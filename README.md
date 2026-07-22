@@ -1,24 +1,43 @@
-# Car Showroom Management System
+# 🚗 Car Showroom Management System
 
-## Overview
-
-Car Showroom Management System is a Spring Boot REST API application developed to manage cars and showrooms efficiently. The application provides CRUD operations, advanced search capabilities, pagination, sorting, validation, exception handling, and Swagger API documentation.
-
-This project is built using Spring Boot, Spring Data JPA, Oracle Database, and Maven.
+A comprehensive Spring Boot REST API application designed to manage Cars and ShowRooms efficiently. The application provides complete CRUD operations, advanced search functionalities, entity relationships, validation, exception handling, pagination, sorting, and API documentation using Swagger.
 
 ---
 
-## Features
+## 📌 Project Overview
 
-### Car Management
+The **Car Showroom Management System** is built using Spring Boot and Oracle Database to simulate a real-world showroom management application.
 
-* Add a new Car
-* View all Cars
-* Update Car price
-* Delete Car
-* Assign ShowRoom to Car
+The project allows users to:
 
-### Search Operations
+* Manage Cars and ShowRooms.
+* Assign Cars to ShowRooms.
+* Perform advanced search operations.
+* Handle exceptions globally.
+* Validate incoming requests.
+* Access APIs through Swagger UI.
+* Perform pagination and sorting operations.
+
+---
+
+## ✨ Features
+
+### 🚘 Car Management
+
+* Add a New Car
+* View All Cars
+* Update Car Price
+* Delete a Car
+* Assign ShowRoom to a Car
+
+### 🏢 ShowRoom Management
+
+* Add a New ShowRoom
+* View All ShowRooms
+* Update ShowRoom Details
+* Delete a ShowRoom
+
+### 🔍 Search Operations
 
 * Find Cars by Brand
 * Find Car by Model
@@ -29,56 +48,88 @@ This project is built using Spring Boot, Spring Data JPA, Oracle Database, and M
 * Find Cars by Brand Containing
 * Find Cars by Brand Ending With
 
-### Pagination & Sorting
+### 📄 Pagination & Sorting
 
-* Pagination support
-* Sort Cars by Price (Ascending)
-* Sort Cars by Price (Descending)
-* Sort Cars by Brand
-* Sort Cars by Brand and Price
+* Pagination Support
+* Sort by Price (Ascending)
+* Sort by Price (Descending)
+* Sort by Brand
+* Sort by Brand and Price
 
-### Additional Features
+### 🛡️ Additional Features
 
 * Bean Validation
 * Global Exception Handling
-* Swagger/OpenAPI Documentation
 * One-to-Many Relationship Mapping
 * RESTful APIs
+* Swagger Documentation
 * Oracle Database Integration
 
 ---
 
-## Technologies Used
+## 🛠️ Technologies Used
 
-* Java 21
-* Spring Boot
-* Spring Data JPA
-* Oracle Database
-* Maven
-* Swagger (OpenAPI)
-* Lombok
-* Git & GitHub
+| Technology          | Description                |
+| ------------------- | -------------------------- |
+| ☕ Java 21           | Programming Language       |
+| 🌱 Spring Boot      | Backend Framework          |
+| 🗃️ Spring Data JPA | Persistence Layer          |
+| 🛢️ Oracle Database | Database                   |
+| 📚 Swagger/OpenAPI  | API Documentation          |
+| 🔧 Maven            | Build Tool                 |
+| 📦 Lombok           | Boilerplate Code Reduction |
+| 🐙 Git              | Version Control            |
+| 🌐 GitHub           | Source Code Hosting        |
 
 ---
 
-## Project Structure
+## 🏗️ Project Architecture
 
 ```text
-src/main/java/com/nit
-
+CarShowroomManagementSystem
+│
 ├── controller
-├── entity
-├── exception
-├── repository
+│     ├── CarController
+│     └── ShowRoomController
+│
 ├── service
-└── CarShowroomManagementSystemApplication.java
+│     ├── CarService
+│     └── ShowRoomService
+│
+├── repository
+│     ├── CarRepository
+│     └── ShowRoomRepository
+│
+├── entity
+│     ├── CarShowRoom
+│     └── ShowRoom
+│
+├── exception
+│     ├── GlobalExceptionHandler
+│     └── ResourceNotFoundException
+│
+└── application.properties
 ```
 
 ---
 
-## API Documentation
+## 🔗 Entity Relationship
 
-Swagger UI:
+```text
+ShowRoom (1)
+     |
+     |-----> (Many)
+               Car
+```
+
+* One ShowRoom can have multiple Cars.
+* Each Car belongs to one ShowRoom.
+
+---
+
+## 📚 Swagger Documentation
+
+Swagger UI is integrated for testing and documenting APIs.
 
 ```text
 http://localhost:8080/swagger-ui/index.html
@@ -93,20 +144,9 @@ for professional API documentation.
 
 ---
 
-## Database Configuration
+## 🚀 Major APIs
 
-```properties
-spring.datasource.url=jdbc:oracle:thin:@localhost:1522:orcl
-spring.datasource.username=c##sai
-spring.datasource.password=*******
-spring.jpa.hibernate.ddl-auto=update
-```
-
----
-
-## Sample Endpoints
-
-### Car APIs
+### 🚗 Car APIs
 
 ```text
 GET     /car/all
@@ -133,11 +173,57 @@ GET     /car/sortbybrand
 GET     /car/sortbybrandandprice
 ```
 
+### 🏢 ShowRoom APIs
+
+```text
+POST    /showroom/add
+GET     /showroom/all
+PUT     /showroom/update
+DELETE  /showroom/delete/{id}
+```
+
 ---
 
-## Getting Started
+## 🛡️ Validation & Exception Handling
 
-1. Clone the repository.
+Implemented:
+
+* `@Valid`
+* `@NotNull`
+* `@NotBlank`
+* `@Min`
+* `@Max`
+* `@Size`
+
+Global exception handling is implemented using:
+
+```java
+@RestControllerAdvice
+```
+
+Custom Exceptions:
+
+```text
+ResourceNotFoundException
+```
+
+---
+
+## ⚙️ Database Configuration
+
+```properties
+spring.datasource.url=jdbc:oracle:thin:@localhost:1522:orcl
+spring.datasource.username=c##sai
+spring.datasource.password=*******
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+```
+
+---
+
+## ▶️ Running the Application
+
+1. Clone the repository:
 
 ```bash
 git clone https://github.com/Saiganeshbalivada/car-showroom-management-system.git
@@ -157,26 +243,36 @@ http://localhost:8080/swagger-ui/index.html
 
 ---
 
-## Future Enhancements
+## 🎯 Future Enhancements
 
 * Spring Security
 * JWT Authentication
-* Role-Based Access Control
+* Role-Based Authorization
 * Unit Testing
-* Docker Support
+* Docker Integration
 * Microservices Architecture
 
 ---
 
-## Author
+## 👨‍💻 Author
 
-**Sai Ganesh Balivada**
+### Sai Ganesh Balivada
 
 * GitHub: https://github.com/Saiganeshbalivada
 * LinkedIn: https://www.linkedin.com/in/sai-ganesh-balivada-7929b328a
 
 ---
 
-## License
+## ⭐ Project Highlights
 
-This project is developed for learning and educational purposes.
+* Built using Spring Boot 4
+* Integrated Oracle Database
+* Implemented JPA Relationships
+* Added Validation & Exception Handling
+* Added Pagination & Sorting
+* Integrated Swagger Documentation
+* Managed using Git & GitHub
+
+---
+
+> "Learning by building real-world projects is the best way to master software development."
